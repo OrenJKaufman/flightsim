@@ -2,6 +2,9 @@
 
 //#define DEBUG
 
+#define SKETCH_NAME "SD_Plus_Double_Dual_Encoders_Debounced"
+#define SKETCH_VERSION "v1.0.0"
+
 #define DEBOUNCER_TIMEOUT 2
 #include "./lib/debouncer/debouncer.h"
 
@@ -21,10 +24,10 @@ struct rotariesdef {
 };
 
 rotariesdef rotaries[NUMROTARIES]{
-  { 7, 8, 2, 3, 0 },
-  { 6, 5, 0, 1, 0 },
-  { 20, 21, 6, 7, 0 },
-  { 19, 18, 4, 5, 0 },
+  { 0, 8, 2, 3, 0 },
+  { 1, 5, 0, 1, 0 },
+  { 2, 21, 6, 7, 0 },
+  { 3, 18, 4, 5, 0 },
 };
 
 struct KnobDebouncers {
@@ -158,7 +161,6 @@ void attachCommandCallbacks() {
 }
 #else
 void attachCommandCallbacks() {
-  messenger.sendCmd(3, "ATTACHING CALLBACKS!");
   messenger.attach(0, onIdentifyRequest);
   messenger.attach(2, onSpadEvent);
   messenger.attach(3, onUnknownCommand);
@@ -172,6 +174,8 @@ void onUnknownCommand() {
 void onSpadEvent() {
   char *szEvent = messenger.readStringArg();
   if (strcmp(szEvent, "START") == 0) {  // SPAD tells device, it's ok to send input now
+    messenger.sendCmd(3, SKETCH_NAME SKETCH_VERSION);
+
     isStarted = 1;
     return;
   }
