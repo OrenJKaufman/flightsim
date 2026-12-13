@@ -14,8 +14,8 @@
     <Variable Name="PROFILE:FG_GLOBAL_MIN_VOLTAGE" Value="-1" ValueType="Decimal" />
     <Variable Name="PROFILE:COM SPACING OVERRIDE" Value="0" ValueType="Decimal" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 1" Value="Flight" ValueType="String" />
-    <Variable Name="PROFILE:TOP INSTRUMENT VIEW INDEX" Value="5" ValueType="Decimal" />
     <Variable Name="PROFILE:FG_GLOBAL_MIN_VOLTAGE_CACHE" Value="20" ValueType="Decimal" />
+    <Variable Name="PROFILE:TOP INSTRUMENT VIEW INDEX" Value="5" ValueType="Decimal" />
   </Variables>
   <Devices>
     <Device VendorID="0x0FD9" ProductID="0x006C" DevicePath="\\?\hid#vid_0fd9&amp;pid_006c#b&amp;1c4d507f&amp;0&amp;0000#{4d1e55b2-f16f-11cf-88cb-001111000030}" Serial="CL07L2A00420" DeviceIndex="0" Version="3">
@@ -12298,6 +12298,214 @@
               </EventDefinition>
             </EventDefinitions>
           </Event>
+          <Event BoundTo="E_LEFT_KNOB">
+            <EventDefinitions>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM1_OUTER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM1_OUTER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM1_INNER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM1_INNER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESS" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM1_TRANSFER_SWITCH">
+                    <Parameter Value="536870912" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV1_OUTER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV1_OUTER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV1_INNER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV1_INNER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESS" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV1_TRANSFER_SWITCH">
+                    <Parameter Value="536870912" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+            </EventDefinitions>
+          </Event>
+          <Event BoundTo="E_RIGHT_KNOB">
+            <EventDefinitions>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM2_OUTER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM2_OUTER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM2_INNER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM2_INNER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESS" IsFinal="true" Priority="10">
+                <EventConditions>
+                  <EventCondition ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_COM2_TRANSFER_SWITCH">
+                    <Parameter Value="536870912" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV2_OUTER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV2_OUTER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV2_INNER_SELECTOR">
+                    <Parameter Value="16384" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV2_INNER_SELECTOR">
+                    <Parameter Value="8192" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESS" IsFinal="true" Priority="6">
+                <EventConditions>
+                  <EventCondition ConditionComparator="Unequal" ConditionTargetValue="0" ConditionValueSource="LOCAL:DUAL ENCODERS NAV" />
+                </EventConditions>
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="PMDGNG3:EVT_NAV2_TRANSFER_SWITCH">
+                    <Parameter Value="536870912" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+            </EventDefinitions>
+          </Event>
         </Events>
       </DevicePage>
     </Device>
@@ -19323,9 +19531,9 @@
       <Expression>Len([SIMCONNECT:TRANSPONDER CODE:1])</Expression>
     </CustomExpression>
   </CustomExpressions>
-  <ProfileInformation ProfileID="d34d9489-8b4f-46cd-ac82-f3e8560dd971" Version="0.161">
+  <ProfileInformation ProfileID="d34d9489-8b4f-46cd-ac82-f3e8560dd971" Version="0.162">
     <Author>.erlich</Author>
     <Description />
-    <LastChanged>2026-08-22T14:52:38.9277866-06:00</LastChanged>
+    <LastChanged>2026-12-12T10:32:36.1792346-06:00</LastChanged>
   </ProfileInformation>
 </Profile>

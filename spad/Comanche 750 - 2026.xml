@@ -1,16 +1,16 @@
 <Profile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Version="2" xmlns="http://www.fsgs.com/SPAD">
   <Variables>
-    <Variable Name="PROFILE:COM SPACING OVERRIDE" Value="0" ValueType="Decimal" />
     <Variable Name="PROFILE:BOTTOM INSTRUMENT VIEW INDEX" Value="1" ValueType="Decimal" />
+    <Variable Name="PROFILE:COM SPACING OVERRIDE" Value="0" ValueType="Decimal" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 4" Value="" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 1" Value="Flight" ValueType="String" />
-    <Variable Name="PROFILE:SD PLUS ROW 1 COL 3" Value="" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 2" Value="" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 1 COL 3" Value="" ValueType="String" />
     <Variable Name="PROFILE:TOP INSTRUMENT VIEW INDEX" Value="3" ValueType="Decimal" />
-    <Variable Name="PROFILE:SD PLUS ROW 2 COL 4" Value="Sim" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 2 COL 2" Value="" ValueType="String" />
-    <Variable Name="PROFILE:SD PLUS ROW 2 COL 1" Value="" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 2 COL 4" Value="Sim" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 2 COL 3" Value="COMs" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 2 COL 1" Value="" ValueType="String" />
     <Variable Name="PROFILE:MIDDLE INSTRUMENT VIEW INDEX" Value="2" ValueType="Decimal" />
   </Variables>
   <Devices>
@@ -6111,7 +6111,7 @@
         </Events>
       </DevicePage>
     </Device>
-    <Device VendorID="0x294B" ProductID="0x1900" DevicePath="\\?\hid#vid_294b&amp;pid_1900#d&amp;4a6e83e&amp;0&amp;0000#{4d1e55b2-f16f-11cf-88cb-001111000030}" Serial="" DeviceIndex="0" Version="3">
+    <Device VendorID="0x294B" ProductID="0x1900" DevicePath="\\?\hid#vid_294b&amp;pid_1900#d&amp;457ed4a&amp;0&amp;0000#{4d1e55b2-f16f-11cf-88cb-001111000030}" Serial="" DeviceIndex="0" Version="3">
       <DevicePage ID="72c73483-060e-4a22-94be-a6d0c6e32179" IsDefaultPage="true" Name="Default">
         <Events>
           <Event BoundTo="BUTTON_31">
@@ -6971,6 +6971,38 @@
       <DevicePage ID="72c73483-060e-4a22-94be-a6d0c6e32179" IsDefaultPage="true" Name="Default">
         <Events>
           <Event BoundTo="KNOB_B">
+            <EventDefinitions>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="B:Radio_Event_Knob_ADFOuter">
+                    <Parameter Value="1" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="B:Radio_Event_Knob_ADFOuter">
+                    <Parameter Value="-1" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="B:Radio_Event_Knob_ADFInner">
+                    <Parameter Value="1" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="B:Radio_Event_Knob_ADFInner">
+                    <Parameter Value="-1" />
+                  </EventActionControl>
+                </EventActions>
+              </EventDefinition>
+            </EventDefinitions>
+          </Event>
+          <Event BoundTo="E_RIGHT_KNOB">
             <EventDefinitions>
               <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE">
                 <EventActions>
@@ -9039,9 +9071,9 @@
       <Expression>[SIMCONNECT:CAMERA STATE] == 4</Expression>
     </CustomExpression>
   </CustomExpressions>
-  <ProfileInformation ProfileID="e8233b10-49f4-4b19-a444-f0ec55e75d2c" Version="0.56">
+  <ProfileInformation ProfileID="e8233b10-49f4-4b19-a444-f0ec55e75d2c" Version="0.57">
     <Author>.erlich</Author>
     <Description />
-    <LastChanged>2026-06-27T11:39:25.0118402-06:00</LastChanged>
+    <LastChanged>2026-12-12T10:33:40.3959077-06:00</LastChanged>
   </ProfileInformation>
 </Profile>

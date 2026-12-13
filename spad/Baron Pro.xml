@@ -4,13 +4,13 @@
     <Variable Name="PROFILE:RESET VIEW INDEX" Value="7" ValueType="Decimal" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 4" Value="" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 1" Value="Flight" ValueType="String" />
-    <Variable Name="PROFILE:SD PLUS ROW 1 COL 3" Value="Cabin" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 1 COL 2" Value="Switch Panel" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 1 COL 3" Value="Cabin" ValueType="String" />
     <Variable Name="PROFILE:TOP INSTRUMENT VIEW INDEX" Value="2" ValueType="Decimal" />
-    <Variable Name="PROFILE:SD PLUS ROW 2 COL 4" Value="Sim" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 2 COL 2" Value="WX" ValueType="String" />
-    <Variable Name="PROFILE:SD PLUS ROW 2 COL 3" Value="COMs" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 2 COL 4" Value="Sim" ValueType="String" />
     <Variable Name="PROFILE:SD PLUS ROW 2 COL 1" Value="" ValueType="String" />
+    <Variable Name="PROFILE:SD PLUS ROW 2 COL 3" Value="COMs" ValueType="String" />
     <Variable Name="PROFILE:MIDDLE INSTRUMENT VIEW INDEX" Value="1" ValueType="Decimal" />
   </Variables>
   <Devices>
@@ -14254,6 +14254,69 @@
               </EventDefinition>
             </EventDefinitions>
           </Event>
+          <Event BoundTo="E_LEFT_KNOB">
+            <EventDefinitions>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobLargeInc" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobLargeDec" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobSmallInc" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobSmallDec" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESSSHORT">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobPush" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESSLONG">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:GTN750_KnobPushLong" />
+                </EventActions>
+              </EventDefinition>
+            </EventDefinitions>
+          </Event>
+          <Event BoundTo="E_RIGHT_KNOB">
+            <EventDefinitions>
+              <EventDefinition Trigger="TUNER_OUTER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:RADIO2_COM_Knob_Large_INC" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_OUTER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:RADIO2_COM_Knob_Large_DEC" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_CLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:RADIO2_COM_Knob_Small_INC" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="TUNER_INNER_COUNTERCLOCKWISE">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="H:RADIO2_COM_Knob_Small_DEC" />
+                </EventActions>
+              </EventDefinition>
+              <EventDefinition Trigger="PRESS">
+                <EventActions>
+                  <EventActionControl TargetDataDefinition="SIMCONNECT:COM2_RADIO_SWAP" />
+                </EventActions>
+              </EventDefinition>
+            </EventDefinitions>
+          </Event>
         </Events>
       </DevicePage>
     </Device>
@@ -14363,9 +14426,9 @@
       <Expression>[SIMCONNECT:CAMERA STATE] == 4</Expression>
     </CustomExpression>
   </CustomExpressions>
-  <ProfileInformation ProfileID="23b82f82-4bdd-48b3-ab3a-1f273fd71088" Version="0.331">
+  <ProfileInformation ProfileID="23b82f82-4bdd-48b3-ab3a-1f273fd71088" Version="0.332">
     <Author>.erlich</Author>
     <Description />
-    <LastChanged>2026-08-15T14:51:04.3737596-06:00</LastChanged>
+    <LastChanged>2026-12-12T10:33:12.6422669-06:00</LastChanged>
   </ProfileInformation>
 </Profile>
